@@ -1,183 +1,450 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7fb">
-    <meta name="description" content="A home for projects, experiments, and things worth sharing.">
-    <title>My Project Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script type="module" src="app.js"></script>
-  </head>
-  <body>
-    <section class="auth-gate" id="auth-gate" aria-labelledby="gate-title">
-      <div class="auth-gate-card">
-        <a class="brand gate-brand" href="#" aria-label="My Project Hub home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z" stroke="currentColor" stroke-width="2"/>
-              <path d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </span>
-          <span>my project<span class="brand-accent">hub</span></span>
-        </a>
-        <p class="eyebrow gate-eyebrow"><span class="eyebrow-line"></span> A PERSONAL PROJECT COLLECTION</p>
-        <h1 id="gate-title">Your ideas,<br><span class="headline-accent">behind one sign-in.</span></h1>
-        <p class="gate-description">Sign in to see the project collection. New here? Create an account first, then sign in.</p>
-        <div class="gate-actions">
-          <button class="manage-button" id="gate-signin" type="button">Sign in</button>
-          <button class="gate-signup-button" id="gate-signup" type="button">Create new account</button>
-        </div>
-        <p class="gate-status" id="gate-status" aria-live="polite">Sign in or create an account to continue.</p>
-        <aside class="trust-note">
-          <span class="trust-note-icon" aria-hidden="true">✓</span>
-          <p><strong>About this site</strong><br>My Project Hub is a personal project portfolio. Sign-in is handled by Firebase Authentication; passwords are not stored in this site's Firestore collection. No downloads, payment, or remote access are required. Review external project links before opening them.</p>
-        </aside>
-      </div>
-    </section>
-
-    <div class="page-shell" id="hub-shell" hidden>
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="My Project Hub home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z" stroke="currentColor" stroke-width="2"/>
-              <path d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26" stroke="currentColor" stroke-width="2"/>
-            </svg>
-          </span>
-          <span>my project<span class="brand-accent">hub</span></span>
-        </a>
-        <div class="topbar-actions">
-          <span class="theme-label"><span class="theme-dot"></span> Auto theme</span>
-          <button class="manage-button" id="manage-button" type="button">Sign in</button>
-          <button class="account-button" id="account-button" type="button" hidden></button>
-          <button class="signout-button" id="signout-button" type="button" hidden>Sign out</button>
-        </div>
-      </header>
-
-      <main>
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CORNER OF THE INTERNET</p>
-            <h1 id="hero-title">Ideas, made<br><span class="headline-accent">real.</span></h1>
-            <p class="hero-description">A collection of things I’ve built, explored, and put out into the world. Take a look around.</p>
-            <a class="explore-link" href="#projects">Explore the projects <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="art-glow"></div>
-            <div class="art-card art-card-back"><span>✳</span></div>
-            <div class="art-card art-card-front">
-              <span class="art-card-icon">✦</span>
-              <span class="art-card-caption">MADE WITH<br>INTENTION</span>
-              <span class="art-card-number">01 — ∞</span>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f6f7fb" />
+        <meta
+            name="description"
+            content="A home for projects, experiments, and things worth sharing."
+        />
+        <title>My Project Hub</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+        <script type="module" src="app.js"></script>
+    </head>
+    <body>
+        <section class="auth-gate" id="auth-gate" aria-labelledby="gate-title">
+            <div class="auth-gate-card">
+                <a
+                    class="brand gate-brand"
+                    href="#"
+                    aria-label="My Project Hub home"
+                >
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path
+                                d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                            <path
+                                d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                        </svg>
+                    </span>
+                    <span>my project<span class="brand-accent">hub</span></span>
+                </a>
+                <p class="eyebrow gate-eyebrow">
+                    <span class="eyebrow-line"></span> A PERSONAL PROJECT
+                    COLLECTION
+                </p>
+                <h1 id="gate-title">
+                    Your ideas,<br /><span class="headline-accent"
+                        >behind one sign-in.</span
+                    >
+                </h1>
+                <p class="gate-description">
+                    Continue with your personal Gmail account to view the
+                    project collection.
+                </p>
+                <div class="gate-actions">
+                    <button
+                        class="manage-button"
+                        id="gate-signin"
+                        type="button"
+                    >
+                        Continue with Google
+                    </button>
+                </div>
+                <p class="gate-status" id="gate-status" aria-live="polite">
+                    Continue with Google to view the collection.
+                </p>
+                <aside class="trust-note">
+                    <span class="trust-note-icon" aria-hidden="true">✓</span>
+                    <p>
+                        <strong>About this site</strong><br />My Project Hub is
+                        a personal project portfolio. Sign-in is handled by
+                        Firebase Authentication; passwords are not stored in
+                        this site's Firestore collection. No downloads, payment,
+                        or remote access are required. Review external project
+                        links before opening them.
+                    </p>
+                </aside>
             </div>
-            <span class="spark spark-one">✳</span>
-            <span class="spark spark-two">✦</span>
-            <span class="spark spark-three">·</span>
-          </div>
-          <div class="hero-footnote"><span>SCROLL A LITTLE</span><span class="footnote-line"></span><span>GOOD THINGS AHEAD</span></div>
         </section>
 
-        <section class="projects-section" id="projects" aria-labelledby="projects-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</p>
-              <h2 id="projects-title">Featured projects<span class="heading-period">.</span></h2>
+        <div class="page-shell" id="hub-shell" hidden>
+            <header class="topbar">
+                <a class="brand" href="#" aria-label="My Project Hub home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path
+                                d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                            <path
+                                d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                        </svg>
+                    </span>
+                    <span>my project<span class="brand-accent">hub</span></span>
+                </a>
+                <div class="topbar-actions">
+                    <span class="theme-label"
+                        ><span class="theme-dot"></span> Auto theme</span
+                    >
+                    <button
+                        class="manage-button"
+                        id="manage-button"
+                        type="button"
+                    >
+                        Sign in
+                    </button>
+                    <button
+                        class="account-button"
+                        id="account-button"
+                        type="button"
+                        hidden
+                    ></button>
+                    <button
+                        class="signout-button"
+                        id="signout-button"
+                        type="button"
+                        hidden
+                    >
+                        Sign out
+                    </button>
+                </div>
+            </header>
+
+            <main>
+                <section class="hero" aria-labelledby="hero-title">
+                    <div class="hero-copy">
+                        <p class="eyebrow">
+                            <span class="eyebrow-line"></span> A LITTLE CORNER
+                            OF THE INTERNET
+                        </p>
+                        <h1 id="hero-title">
+                            Ideas, made<br /><span class="headline-accent"
+                                >real.</span
+                            >
+                        </h1>
+                        <p class="hero-description">
+                            A collection of things I’ve built, explored, and put
+                            out into the world. Take a look around.
+                        </p>
+                        <a class="explore-link" href="#projects"
+                            >Explore the projects
+                            <span aria-hidden="true">↓</span></a
+                        >
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+                        <div class="art-glow"></div>
+                        <div class="art-card art-card-back"><span>✳</span></div>
+                        <div class="art-card art-card-front">
+                            <span class="art-card-icon">✦</span>
+                            <span class="art-card-caption"
+                                >MADE WITH<br />INTENTION</span
+                            >
+                            <span class="art-card-number">01 — ∞</span>
+                        </div>
+                        <span class="spark spark-one">✳</span>
+                        <span class="spark spark-two">✦</span>
+                        <span class="spark spark-three">·</span>
+                    </div>
+                    <div class="hero-footnote">
+                        <span>SCROLL A LITTLE</span
+                        ><span class="footnote-line"></span
+                        ><span>GOOD THINGS AHEAD</span>
+                    </div>
+                </section>
+
+                <section
+                    class="projects-section"
+                    id="projects"
+                    aria-labelledby="projects-title"
+                >
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow section-eyebrow">
+                                <span class="eyebrow-line"></span> THE
+                                COLLECTION
+                            </p>
+                            <h2 id="projects-title">
+                                Featured projects<span class="heading-period"
+                                    >.</span
+                                >
+                            </h2>
+                        </div>
+                        <p class="section-note">
+                            <span id="project-count">0 projects</span><br />and
+                            counting
+                        </p>
+                    </div>
+                    <div
+                        class="project-grid"
+                        id="project-grid"
+                        aria-live="polite"
+                    ></div>
+                    <div class="storage-notice">
+                        <span class="notice-icon" aria-hidden="true">i</span>
+                        <p id="connection-message">
+                            Connecting to the shared project collection…
+                        </p>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="footer">
+                <a
+                    class="brand footer-brand"
+                    href="#"
+                    aria-label="My Project Hub home"
+                >
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path
+                                d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                            <path
+                                d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            />
+                        </svg>
+                    </span>
+                    <span>my project<span class="brand-accent">hub</span></span>
+                </a>
+                <span class="footer-note"
+                    >A space for the things you make.
+                    <span>© <span id="year"></span></span
+                ></span>
+                <a class="back-to-top" href="#" aria-label="Back to top">↑</a>
+            </footer>
+        </div>
+
+        <dialog
+            class="project-dialog"
+            id="project-dialog"
+            aria-labelledby="dialog-title"
+        >
+            <form class="project-form" id="project-form">
+                <div class="dialog-heading">
+                    <div>
+                        <p class="eyebrow section-eyebrow">
+                            <span class="eyebrow-line"></span> YOUR COLLECTION
+                        </p>
+                        <h2 id="dialog-title">
+                            Add a project<span class="heading-period">.</span>
+                        </h2>
+                    </div>
+                    <button
+                        class="close-button"
+                        id="close-dialog"
+                        type="button"
+                        aria-label="Close dialog"
+                    >
+                        ×
+                    </button>
+                </div>
+                <label for="project-name">Project name</label>
+                <input
+                    id="project-name"
+                    name="name"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Something wonderful"
+                    required
+                />
+                <label for="project-description">Short description</label>
+                <textarea
+                    id="project-description"
+                    name="description"
+                    maxlength="220"
+                    rows="3"
+                    placeholder="What did you make, and what makes it special?"
+                    required
+                ></textarea>
+                <label for="project-link">Project link</label>
+                <input
+                    id="project-link"
+                    name="link"
+                    type="url"
+                    placeholder="https://your-project.com"
+                    required
+                />
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="project-image"
+                            >Image URL
+                            <span class="optional">(optional)</span></label
+                        >
+                        <input
+                            id="project-image"
+                            name="image"
+                            type="text"
+                            placeholder="image.png or https://..."
+                        />
+                    </div>
+                    <div class="form-field icon-field">
+                        <label for="project-icon">Or use an icon</label>
+                        <input
+                            id="project-icon"
+                            name="icon"
+                            type="text"
+                            maxlength="8"
+                            value="✦"
+                            aria-label="Project icon"
+                        />
+                    </div>
+                </div>
+                <div class="image-upload-controls">
+                    <input
+                        id="project-image-file"
+                        name="imageFile"
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        hidden
+                    />
+                    <button
+                        class="upload-button"
+                        id="choose-image-button"
+                        type="button"
+                    >
+                        Upload image
+                    </button>
+                    <button
+                        class="card-action"
+                        id="clear-image-button"
+                        type="button"
+                        hidden
+                    >
+                        Clear image
+                    </button>
+                    <span class="image-upload-status" id="image-upload-status"
+                        >Or choose a picture from your device.</span
+                    >
+                </div>
+                <div class="image-preview" id="image-preview" hidden>
+                    <img
+                        id="image-preview-img"
+                        alt="Selected project image preview"
+                    />
+                </div>
+                <p class="form-error" id="form-error" role="alert"></p>
+                <div class="dialog-actions">
+                    <button
+                        class="cancel-button"
+                        id="cancel-dialog"
+                        type="button"
+                    >
+                        Cancel
+                    </button>
+                    <button class="submit-button" type="submit">
+                        <span id="submit-label">Add project</span
+                        ><span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+                <p class="dialog-note">
+                    Uploaded pictures are compressed and saved with the project.
+                    Only the verified admin account can make changes.
+                </p>
+            </form>
+        </dialog>
+        <dialog
+            class="project-dialog auth-dialog"
+            id="auth-dialog"
+            aria-labelledby="auth-title"
+        >
+            <div class="project-form">
+                <div class="dialog-heading">
+                    <div>
+                        <p class="eyebrow section-eyebrow">
+                            <span class="eyebrow-line"></span> MY PROJECT HUB
+                        </p>
+                        <h2 id="auth-title">
+                            Sign in<span class="heading-period">.</span>
+                        </h2>
+                    </div>
+                    <button
+                        class="close-button"
+                        id="close-auth"
+                        type="button"
+                        aria-label="Close dialog"
+                    >
+                        ×
+                    </button>
+                </div>
+                <p class="auth-intro">
+                    Use a personal Gmail account. Google securely handles your
+                    sign-in.
+                </p>
+                <p class="form-error" id="auth-error" role="alert"></p>
+                <button
+                    class="google-signin-button"
+                    id="google-signin-button"
+                    type="button"
+                >
+                    <span class="google-mark" aria-hidden="true">G</span>
+                    <span class="button-label">Continue with Google</span>
+                    <span class="button-spinner" aria-hidden="true"></span>
+                </button>
+                <details class="legacy-link-section">
+                    <summary>
+                        Have an older email/password account? Link it to Google
+                    </summary>
+                    <p class="dialog-note">
+                        This is a one-time migration option for existing
+                        accounts. New accounts must use Google.
+                    </p>
+                    <label for="link-email">Existing Gmail address</label>
+                    <input
+                        id="link-email"
+                        type="email"
+                        autocomplete="username"
+                        placeholder="you@gmail.com"
+                    />
+                    <label for="link-password">Old account password</label>
+                    <input
+                        id="link-password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Your existing password"
+                    />
+                    <p class="form-error" id="link-status" role="status"></p>
+                    <button
+                        class="submit-button link-google-button"
+                        id="link-google-button"
+                        type="button"
+                    >
+                        <span class="button-label"
+                            >Link Google to existing account</span
+                        >
+                        <span class="button-spinner" aria-hidden="true"></span>
+                    </button>
+                </details>
+                <p class="dialog-note" id="auth-note">
+                    Only the verified admin account testing856856@gmail.com can
+                    add, edit, or remove projects. Everyone else has view-only
+                    access.
+                </p>
             </div>
-            <p class="section-note"><span id="project-count">0 projects</span><br>and counting</p>
-          </div>
-          <div class="project-grid" id="project-grid" aria-live="polite"></div>
-          <div class="storage-notice">
-            <span class="notice-icon" aria-hidden="true">i</span>
-            <p id="connection-message">Connecting to the shared project collection…</p>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <a class="brand footer-brand" href="#" aria-label="My Project Hub home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none"><path d="M7 10.2 16 5l9 5.2v11.6L16 27l-9-5.2V10.2Z" stroke="currentColor" stroke-width="2"/><path d="m7.6 10.5 8.4 4.9 8.4-4.9M16 15.6V26" stroke="currentColor" stroke-width="2"/></svg>
-          </span>
-          <span>my project<span class="brand-accent">hub</span></span>
-        </a>
-        <span class="footer-note">A space for the things you make. <span>© <span id="year"></span></span></span>
-        <a class="back-to-top" href="#" aria-label="Back to top">↑</a>
-      </footer>
-    </div>
-
-    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
-      <form class="project-form" id="project-form">
-        <div class="dialog-heading">
-          <div>
-            <p class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> YOUR COLLECTION</p>
-            <h2 id="dialog-title">Add a project<span class="heading-period">.</span></h2>
-          </div>
-          <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
-        </div>
-        <label for="project-name">Project name</label>
-        <input id="project-name" name="name" type="text" maxlength="60" placeholder="Something wonderful" required>
-        <label for="project-description">Short description</label>
-        <textarea id="project-description" name="description" maxlength="220" rows="3" placeholder="What did you make, and what makes it special?" required></textarea>
-        <label for="project-link">Project link</label>
-        <input id="project-link" name="link" type="url" placeholder="https://your-project.com" required>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="project-image">Image URL <span class="optional">(optional)</span></label>
-            <input id="project-image" name="image" type="text" placeholder="image.png or https://...">
-          </div>
-          <div class="form-field icon-field">
-            <label for="project-icon">Or use an icon</label>
-            <input id="project-icon" name="icon" type="text" maxlength="8" value="✦" aria-label="Project icon">
-          </div>
-        </div>
-        <div class="image-upload-controls">
-          <input id="project-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-          <button class="upload-button" id="choose-image-button" type="button">Upload image</button>
-          <button class="card-action" id="clear-image-button" type="button" hidden>Clear image</button>
-          <span class="image-upload-status" id="image-upload-status">Or choose a picture from your device.</span>
-        </div>
-        <div class="image-preview" id="image-preview" hidden>
-          <img id="image-preview-img" alt="Selected project image preview">
-        </div>
-        <p class="form-error" id="form-error" role="alert"></p>
-        <div class="dialog-actions">
-          <button class="cancel-button" id="cancel-dialog" type="button">Cancel</button>
-          <button class="submit-button" type="submit"><span id="submit-label">Add project</span><span aria-hidden="true">↗</span></button>
-        </div>
-        <p class="dialog-note">Uploaded pictures are compressed and saved with the project. Only the verified admin account can make changes.</p>
-      </form>
-    </dialog>
-    <dialog class="project-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
-      <form class="project-form" id="auth-form">
-        <div class="dialog-heading">
-          <div>
-            <p class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> MY PROJECT HUB</p>
-            <h2 id="auth-title">Sign in<span class="heading-period">.</span></h2>
-          </div>
-          <button class="close-button" id="close-auth" type="button" aria-label="Close dialog">×</button>
-        </div>
-        <div id="username-field" hidden>
-          <label for="auth-username">Username <span class="optional">(unique)</span></label>
-          <input id="auth-username" name="username" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9._\-]{3,20}" autocomplete="nickname" placeholder="Rayden" title="Use 3–20 letters, numbers, dots, underscores, or hyphens.">
-        </div>
-        <label for="auth-email">Email</label>
-        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <label for="auth-password">Password</label>
-        <input id="auth-password" name="password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required>
-        <p class="form-error" id="auth-error" role="alert"></p>
-        <div class="dialog-actions">
-          <button class="auth-switch" id="auth-switch" type="button">Create an account</button>
-          <button class="submit-button" type="submit"><span id="auth-submit-label">Sign in</span><span aria-hidden="true">↗</span></button>
-        </div>
-        <p class="dialog-note" id="auth-note">Your email must be verified before viewing the collection. Only the verified admin email can manage projects.</p>
-      </form>
-    </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </body>
+        </dialog>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </body>
 </html>
