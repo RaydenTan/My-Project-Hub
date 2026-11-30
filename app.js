@@ -1,12 +1,11 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
     getAuth,
-    getRedirectResult,
     GoogleAuthProvider,
-    linkWithRedirect,
+    linkWithPopup,
     onAuthStateChanged,
     signInWithEmailAndPassword,
-    signInWithRedirect,
+    signInWithPopup,
     signOut,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
@@ -477,7 +476,10 @@ async function continueWithGoogle() {
         "Continue with Google",
     );
     try {
-        await signInWithRedirect(auth, googleProvider);
+        const result = await signInWithPopup(auth, googleProvider);
+        if (result?.user) {
+            showToast("Google sign-in successful. Loading your projects…");
+        }
     } catch (error) {
         console.error("Google sign-in failed:", error);
         authError.textContent = friendlyAuthError(error);
@@ -538,7 +540,10 @@ async function linkExistingAccountToGoogle() {
             await signOut(auth);
             return;
         }
-        await linkWithRedirect(credential.user, googleProvider);
+        await linkWithPopup(credential.user, googleProvider);
+        await signOut(auth);
+        linkStatus.textContent =
+            "Google linked successfully. Now choose Continue with Google to sign in.";
     } catch (error) {
         console.error("Could not link existing account:", error);
         linkStatus.textContent = friendlyAuthError(error);
@@ -743,29 +748,6 @@ authDialog.addEventListener("click", (event) => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
-
-getRedirectResult(auth)
-    .then(async (result) => {
-        if (result?.operationType === "link") {
-            // Linking keeps the original password sign-in session active. Sign out so
-            // the next session is a fresh Google sign-in, which the Firestore rules require.
-            await signOut(auth);
-            showGate(
-                "Google is linked. Now choose Continue with Google to sign in.",
-            );
-            showToast(
-                "Google account linked successfully. Sign in with Google now.",
-            );
-            return;
-        }
-        if (result?.user) {
-            showToast("Google sign-in successful.");
-        }
-    })
-    .catch((error) => {
-        console.error("Google redirect sign-in failed:", error);
-        showGate(friendlyAuthError(error));
-    });
 
 onAuthStateChanged(auth, async (user) => {
     currentUser = user;
