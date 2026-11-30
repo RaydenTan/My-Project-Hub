@@ -699,20 +699,24 @@ projectForm.addEventListener("submit", async (event) => {
         name,
         description,
         link,
-        image: imageInput,
+        image,
         icon: String(data.get("icon") || "").trim() || "✦",
         updatedAt: serverTimestamp(),
     };
     try {
         if (editingId) {
             await updateDoc(doc(db, "projects", editingId), project);
-            showToast("Project updated.");
+            showToast(
+                image ? "Project updated with its image." : "Project updated.",
+            );
         } else {
             await addDoc(projectsCollection, {
                 ...project,
                 createdAt: serverTimestamp(),
             });
-            showToast("Project added.");
+            showToast(
+                image ? "Project added with its image." : "Project added.",
+            );
         }
         closeProjectDialog();
     } catch (error) {

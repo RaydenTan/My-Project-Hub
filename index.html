@@ -52,8 +52,8 @@
                     >
                 </h1>
                 <p class="gate-description">
-                    Continue with your personal Gmail account to view the
-                    project collection.
+                    Sign in to see the project collection. Sign in with Google
+                    to explore the collection.
                 </p>
                 <div class="gate-actions">
                     <button
@@ -61,11 +61,19 @@
                         id="gate-signin"
                         type="button"
                     >
-                        Continue with Google
+                        Sign in
+                    </button>
+                    <button
+                        class="gate-signup-button"
+                        id="gate-signup"
+                        type="button"
+                        hidden
+                    >
+                        Create new account
                     </button>
                 </div>
                 <p class="gate-status" id="gate-status" aria-live="polite">
-                    Continue with Google to view the collection.
+                    Sign in or create an account to continue.
                 </p>
                 <aside class="trust-note">
                     <span class="trust-note-icon" aria-hidden="true">✓</span>
@@ -361,8 +369,9 @@
                     </button>
                 </div>
                 <p class="dialog-note">
-                    Uploaded pictures are compressed and saved with the project.
-                    Only the verified admin account can make changes.
+                    Choose an image from your device or paste an image URL.
+                    Images are compressed before being saved. Only the verified
+                    admin account can make changes.
                 </p>
             </form>
         </dialog>
@@ -378,7 +387,7 @@
                             <span class="eyebrow-line"></span> MY PROJECT HUB
                         </p>
                         <h2 id="auth-title">
-                            Sign in<span class="heading-period">.</span>
+                            Welcome back<span class="heading-period">.</span>
                         </h2>
                     </div>
                     <button
@@ -391,8 +400,8 @@
                     </button>
                 </div>
                 <p class="auth-intro">
-                    Use a personal Gmail account. Google securely handles your
-                    sign-in.
+                    Continue with your Google account to view the project
+                    collection.
                 </p>
                 <p class="form-error" id="auth-error" role="alert"></p>
                 <button
@@ -405,18 +414,16 @@
                     <span class="button-spinner" aria-hidden="true"></span>
                 </button>
                 <details class="legacy-link-section">
-                    <summary>
-                        Have an older email/password account? Link it to Google
-                    </summary>
+                    <summary>Have an older email/password account?</summary>
                     <p class="dialog-note">
-                        This is a one-time migration option for existing
-                        accounts. New accounts must use Google.
+                        Link your old account once so you can keep using the
+                        same Project Hub profile.
                     </p>
                     <label for="link-email">Existing Gmail address</label>
                     <input
                         id="link-email"
                         type="email"
-                        autocomplete="username"
+                        autocomplete="email"
                         placeholder="you@gmail.com"
                     />
                     <label for="link-password">Old account password</label>
@@ -424,11 +431,10 @@
                         id="link-password"
                         type="password"
                         autocomplete="current-password"
-                        placeholder="Your existing password"
+                        placeholder="Your previous password"
                     />
-                    <p class="form-error" id="link-status" role="status"></p>
                     <button
-                        class="submit-button link-google-button"
+                        class="upload-button link-google-button"
                         id="link-google-button"
                         type="button"
                     >
@@ -437,11 +443,11 @@
                         >
                         <span class="button-spinner" aria-hidden="true"></span>
                     </button>
+                    <p class="dialog-note" id="link-status" role="status"></p>
                 </details>
-                <p class="dialog-note" id="auth-note">
-                    Only the verified admin account testing856856@gmail.com can
-                    add, edit, or remove projects. Everyone else has view-only
-                    access.
+                <p class="dialog-note">
+                    Use a personal Gmail account. Only the verified admin
+                    account can manage projects.
                 </p>
             </div>
         </dialog>

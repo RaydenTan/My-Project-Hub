@@ -1177,3 +1177,162 @@ h2 {
     justify-content: center;
     margin-top: 8px;
 }
+
+/* Classic, understated portfolio refresh */
+:root {
+    color-scheme: light;
+    --page: #f7f5f0;
+    --surface: #fffefa;
+    --surface-muted: #eeece5;
+    --ink: #252a2b;
+    --muted: #737773;
+    --line: #deded5;
+    --accent: #49665d;
+    --accent-dark: #344d45;
+    --accent-soft: #e8eee9;
+    --shadow: 0 12px 32px rgba(34, 42, 37, 0.07);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+body {
+    background: var(--page);
+    color: var(--ink);
+}
+h1,
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+}
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.35px;
+}
+.brand-mark {
+    border-radius: 7px;
+    background: var(--accent);
+}
+.brand-accent,
+.headline-accent {
+    color: var(--accent);
+}
+.topbar {
+    height: 78px;
+}
+.hero {
+    min-height: 405px;
+}
+.hero-art {
+    opacity: 0.82;
+    transform: translateY(-50%) scale(0.88);
+}
+.art-glow {
+    background: radial-gradient(
+        ellipse,
+        rgba(73, 102, 93, 0.12),
+        transparent 70%
+    );
+}
+.orbit {
+    border-color: rgba(73, 102, 93, 0.15);
+}
+.art-card {
+    border-radius: 8px;
+    box-shadow: 0 16px 34px rgba(35, 46, 40, 0.12);
+}
+.art-card-back {
+    background: linear-gradient(145deg, #b8c5bb, #70877a);
+}
+.art-card-front {
+    background: linear-gradient(145deg, #fffefa, #eeece5);
+    color: #252a2b;
+}
+.art-card-icon {
+    border-radius: 7px;
+    background: #e8eee9;
+    color: var(--accent);
+}
+.project-card {
+    border-radius: 8px;
+    box-shadow: none;
+}
+.project-card:hover {
+    transform: translateY(-3px);
+    border-color: #aab8ad;
+    box-shadow: var(--shadow);
+}
+.project-visual {
+    height: 185px;
+    background: #eeece5;
+}
+.project-visual::before,
+.project-visual::after {
+    display: none;
+}
+.project-visual img {
+    object-fit: cover;
+}
+.project-icon {
+    border-radius: 10px;
+    border-color: #d9e0da;
+    box-shadow: none;
+    color: var(--accent);
+}
+.project-content h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+.project-content p {
+    font-size: 12px;
+}
+.manage-button,
+.submit-button {
+    border-radius: 6px;
+    background: var(--accent);
+}
+.manage-button:hover,
+.submit-button:hover {
+    background: var(--accent-dark);
+}
+.gate-signup-button,
+.account-button,
+.signout-button,
+.upload-button,
+.card-action,
+.cancel-button {
+    border-radius: 6px;
+}
+.project-dialog {
+    border-radius: 9px;
+}
+.project-form input,
+.project-form textarea {
+    border-radius: 5px;
+    background: var(--surface);
+}
+.project-form input:focus,
+.project-form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(73, 102, 93, 0.11);
+}
+.google-signin-button {
+    border-radius: 6px;
+}
+.google-signin-button:hover {
+    border-color: var(--accent);
+}
+.toast {
+    border-radius: 6px;
+}
+@media (max-width: 760px) {
+    .hero {
+        min-height: 510px;
+    }
+    .hero-art {
+        transform: translateX(50%) scale(0.88);
+    }
+    .project-visual {
+        height: 145px;
+    }
+}
