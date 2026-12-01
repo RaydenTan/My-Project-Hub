@@ -15,10 +15,11 @@ does not need a frontend framework or a service-account key.
    remove them. Project categories are `web`, `app`, and `game`.
 4. Add the website host under **Authentication → Settings → Authorized
    domains**. For local testing, add `localhost` and `127.0.0.1`.
-5. Visitors use **Continue with Google** to sign in or create an account. They
-   must use a Gmail account; only signed-in users can view the collection.
-   Existing email/password accounts can be linked to Google once from the
-   sign-in dialog.
+5. Visitors use **Continue with Google** to sign in or create an account. The
+   app allows personal Gmail accounts and verified Google accounts in the
+   `student.tenby.edu.my` domain. Only signed-in users from those domains can
+   view the collection. Existing email/password accounts can be linked to
+   Google once from the sign-in dialog.
 6. On the admin account's first sign-in, the site adds Math Solver++ if it is
    not already present. Uploaded images are resized and compressed before being
    stored in Firestore; Cloud Storage is not required.

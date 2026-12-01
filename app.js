@@ -23,6 +23,7 @@ import {
 } from "firebase/firestore";
 
 const ADMIN_EMAIL = "testing856856@gmail.com";
+const ALLOWED_EMAIL_DOMAINS = ["gmail.com", "student.tenby.edu.my"];
 const PROJECT_CATEGORIES = ["web", "app", "game"];
 const STARTER_PROJECT = {
     name: "Math Solver++",
@@ -191,7 +192,7 @@ let catchGameActive = false;
 function friendlyAuthError(error) {
     const messages = {
         "auth/account-exists-with-different-credential":
-            "This Gmail already has an older email/password account. Use the account-linking section first.",
+            "This Google account already has an older email/password account. Use the account-linking section first.",
         "auth/credential-already-in-use":
             "That Google account is already linked to another Project Hub account.",
         "auth/email-already-in-use":
@@ -227,6 +228,13 @@ function isAdmin(user) {
             user.email?.toLowerCase() === ADMIN_EMAIL &&
             user.emailVerified &&
             user.providerData?.some((provider) => provider.providerId === "google.com"),
+    );
+}
+
+function isAllowedEmail(email) {
+    const normalizedEmail = String(email || "").toLowerCase();
+    return ALLOWED_EMAIL_DOMAINS.some((domain) =>
+        normalizedEmail.endsWith(`@${domain}`),
     );
 }
 
@@ -395,8 +403,10 @@ function initializeFirebase() {
                 return;
             }
             const email = String(user.email || "").toLowerCase();
-            if (!email.endsWith("@gmail.com")) {
-                await rejectUser("Please use a personal Gmail account ending in @gmail.com.");
+            if (!isAllowedEmail(email)) {
+                await rejectUser(
+                    "Use a personal Gmail account or a verified @student.tenby.edu.my school account.",
+                );
                 return;
             }
             if (!user.providerData.some((item) => item.providerId === "google.com")) {
@@ -407,7 +417,7 @@ function initializeFirebase() {
                 return;
             }
             if (!user.emailVerified) {
-                await rejectUser("Google could not confirm this email address. Try another Gmail account.");
+                await rejectUser("Google could not confirm this email address. Try another allowed Google account.");
                 return;
             }
             currentUser = user;
@@ -449,8 +459,11 @@ async function handleLinkExisting() {
     const password = $("#link-password").value;
     showStatus(linkStatus, "");
     showStatus(authError, "");
-    if (!email.endsWith("@gmail.com")) {
-        showStatus(linkStatus, "Use the Gmail address already attached to your old Project Hub account.");
+    if (!isAllowedEmail(email)) {
+        showStatus(
+            linkStatus,
+            "Use the personal Gmail or @student.tenby.edu.my email attached to your old Project Hub account.",
+        );
         return;
     }
     if (!password) {
@@ -464,7 +477,7 @@ async function handleLinkExisting() {
         const { auth } = getServices();
         const credential = await signInWithEmailAndPassword(auth, email, password);
         if (credential.user.email?.toLowerCase() !== email) {
-            throw new Error("The signed-in account does not match the Gmail address entered.");
+            throw new Error("The signed-in account does not match the email address entered.");
         }
         if (credential.user.providerData.some((item) => item.providerId === "google.com")) {
             await signOut(auth);
