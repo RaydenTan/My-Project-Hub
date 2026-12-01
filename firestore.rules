@@ -17,10 +17,10 @@ service cloud.firestore {
     function validProject() {
       let data = request.resource.data;
       return data.keys().hasAll([
-          'name', 'description', 'link', 'image', 'icon', 'createdAt', 'updatedAt'
+          'name', 'description', 'link', 'image', 'icon', 'category', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'name', 'description', 'link', 'image', 'icon', 'createdAt', 'updatedAt'
+          'name', 'description', 'link', 'image', 'icon', 'category', 'createdAt', 'updatedAt'
         ])
         && data.name is string
         && data.name.size() > 0
@@ -34,6 +34,8 @@ service cloud.firestore {
         && data.image.size() <= 500000
         && data.icon is string
         && data.icon.size() <= 8
+        && data.category is string
+        && data.category in ['web', 'app', 'game']
         && data.createdAt is timestamp
         && data.updatedAt == request.time;
     }
